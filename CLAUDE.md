@@ -39,7 +39,7 @@ Do **not** force parity for host surface that is not the shared core:
 | Native validated types | Host objects accepted/returned as-is: Python `date` / `datetime` (returned), `Decimal` and `uuid.UUID` (accepted input); JS `Date` (returned), `Map` (accepted as dict/struct input). `uuid` **strings** are dual-port aligned — canonical `8-4-4-4-12` form, validated as strings on both ports |
 | Native return types for date/datetime | Python `date` / `datetime` vs JS `Date`. Accepted ISO string inputs are dual-port aligned (a timezone is required, so the resulting instant matches); JS `Date` is millisecond-precision while Python keeps microseconds |
 | Encode utilities | **By design** not dual-port identical: Python `JSONEncoder` + encoding args vs JS `jsonStringifySortKeys`; query-string helpers may differ in extras. Do not force encode API parity. |
-| Tests / lint tooling | `unittest` vs `node:test`; pylint vs eslint; how `TEST=` selects cases |
+| Tests / lint tooling | `unittest` vs `node:test`; pylint vs simple-lint; how `TEST=` selects cases |
 
 Shared-core APIs map mechanically across languages (e.g. `ValidationError.member_fqn` ↔ `ValidationError.memberFqn`).
 
@@ -145,7 +145,7 @@ Shared (both ports):
 
 - ESM throughout; use `.js` extensions in import paths.
 - MIT license header; JSDoc module tags (`/** @module lib/... */`).
-- ESLint + c8 via make; **100%** coverage gate via `make cover` / `make commit`.
+- simple-lint + c8 via make; **100%** coverage gate via `make cover` / `make commit`.
 - Language static docs under `static/language/`.
 
 ## Related links
