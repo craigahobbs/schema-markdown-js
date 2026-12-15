@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.4 (2026-12-15)
+
+- [df92f24](https://github.com/craigahobbs/schema-markdown-js/commit/df92f24) - lint with simple-lint - the makefile stub no longer downloads eslint.config.js, and the eslint dev dependencies are replaced with simple-esm-lint
+
+- [5ff2f0a](https://github.com/craigahobbs/schema-markdown-js/commit/5ff2f0a) - rename AGENTS.md to CLAUDE.md; skip the Emacs mode tests \(make test-emacs\) if Emacs isn't installed
+
 ## 1.3.3 (2026-10-09)
 
 - [b7ac66b](https://github.com/craigahobbs/schema-markdown-js/commit/b7ac66b) - a date member also accepts a datetime string at midnight in its own timezone, so a serialized date value \(e.g. "2026-10-09T00:00:00-07:00"\) validates as a date, a date value is valid at the start of its day, and a date string's year 0 through 99 is no longer 1900 through 1999
