@@ -39,7 +39,7 @@ Do **not** force parity for host surface that is not the shared core:
 | Native validated types | Host objects accepted/returned as-is: Python `date` / `datetime` (returned), `Decimal` and `uuid.UUID` (accepted input); JS `Date` (returned), `Map` (accepted as dict/struct input). `uuid` **strings** are dual-port aligned — canonical `8-4-4-4-12` form, validated as strings on both ports |
 | Native return types for date/datetime | Python `date` / `datetime` vs JS `Date`. Accepted ISO string inputs are dual-port aligned (a timezone is required, so the resulting instant matches); JS `Date` is millisecond-precision while Python keeps microseconds |
 | Encode utilities | **By design** not dual-port identical: Python `JSONEncoder` + encoding args vs JS `jsonStringifySortKeys`; query-string helpers may differ in extras. Do not force encode API parity. |
-| Tests / lint tooling | `unittest` vs `node:test`; pylint vs simple-lint; how `TEST=` selects cases |
+| Tests / lint tooling | `unittest` vs `node:test`; pylint vs simple-esm-lint; how `TEST=` selects cases |
 
 Shared-core APIs map mechanically across languages (e.g. `ValidationError.member_fqn` ↔ `ValidationError.memberFqn`).
 
@@ -83,7 +83,7 @@ Naming: Python `parse_schema_markdown`, `validate_type`; JS `parseSchemaMarkdown
 
 ## Build system
 
-**Always drive work through `make`** in the repo you are changing. Read the matching skill before running tests, lint, coverage, or changing that Makefile:
+**Always drive work through `make`** in the repo you are changing. Read the matching skill before running tests, lint, or coverage, changing that Makefile, adding or upgrading a dependency, optimizing or simplifying code, or preparing a release:
 
 | Repo | Skill |
 |------|-------|
@@ -93,7 +93,7 @@ Naming: Python `parse_schema_markdown`, `validate_type`; JS `parseSchemaMarkdown
 Local Makefile overrides:
 
 - **Python:** `SPHINX_DOC := doc` (Sphinx + MyST under `doc/`)
-- **JS:** `doc` also copies `static/*` into `build/doc/`
+- **JS:** `doc` also copies `static/*` into `build/doc/`; `commit` also depends on `test-emacs` (the Emacs mode tests in `static/language/test/`, skipped if Emacs isn't installed)
 
 `TEST=` shape differs by port (see the skills): Python unittest ids use the `tests.` prefix; JavaScript is a `node --test` name pattern.
 
@@ -101,6 +101,10 @@ Local Makefile overrides:
 
 1. **No multi-repo orchestration in Make is by design.** Coordinating Python + JS (paired edits, both gates, both commits/PRs) is the **agent’s and human’s job**, not the build system’s.
 2. Dual-port checklist: change **both** ports; `make test` in each while iterating; `make commit` in **both** repos before commit/PR. Never weaken coverage, skip lint/doc, or run publish/gh-pages/changelog as part of ordinary work.
+
+## Responsible Maintenance
+
+Both ports follow [Responsible Maintenance](https://craigahobbs.github.io/responsible-maintenance/): 100% unit test coverage, minimal total dependencies, pedantic static analysis, and no unused code. The python-build and javascript-build skills say how each is carried out in their repo. After a meaningful code change, run the matching skill's profile-guided optimization loop and then its simplification loop. The dual-port rule above takes precedence: what a loop changes in the shared core is mirrored in the other port.
 
 ## Architecture (shared)
 
@@ -145,7 +149,7 @@ Shared (both ports):
 
 - ESM throughout; use `.js` extensions in import paths.
 - MIT license header; JSDoc module tags (`/** @module lib/... */`).
-- simple-lint + c8 via make; **100%** coverage gate via `make cover` / `make commit`.
+- simple-esm-lint + c8 via make; **100%** coverage gate via `make cover` / `make commit`.
 - Language static docs under `static/language/`.
 
 ## Related links
